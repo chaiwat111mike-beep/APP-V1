@@ -17,7 +17,8 @@ import {
   ExternalLink,
   Menu,
   QrCode,
-  History
+  History,
+  Settings
 } from 'lucide-react';
 import { useGarage } from '../context/GarageContext';
 import { useAuth } from '../context/AuthContext';
@@ -414,6 +415,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                       >
                         <span>สลับเป็น: เจ้าของอู่ (ช่างไมค์)</span>
                         <ShieldCheck className="w-3.5 h-3.5 text-orange-400" />
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          if (setActiveTab) setActiveTab('settings');
+                          setShowUserDropdown(false);
+                        }}
+                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-orange-500/10 text-orange-400 font-semibold flex items-center justify-between"
+                      >
+                        <span>ศูนย์ควบคุมการตั้งค่าอู่ (Settings)</span>
+                        <Settings className="w-3.5 h-3.5" />
                       </button>
 
                       <button

@@ -546,11 +546,11 @@ ${financials.otherFee > 0 ? `ค่าบริการอื่นๆ: ฿${fi
                     {/* สีหัวตาราง: สีน้ำเงินเข้มตัดขอบล่างด้วยสีดำ */}
                     <thead className="bg-blue-950 text-white font-black border-b-2 border-black">
                       <tr>
-                        <th className="py-2 px-2 text-center w-12 text-white font-black border-r border-blue-900">ลำดับ</th>
-                        <th className="py-2 px-3 text-white font-black border-r border-blue-900">รายการอะไหล่ / ค่าบริการ</th>
-                        <th className="py-2 px-2 text-center w-16 text-white font-black border-r border-blue-900">จำนวน</th>
-                        <th className="py-2 px-3 text-right w-24 text-white font-black border-r border-blue-900">ราคา/หน่วย</th>
-                        <th className="py-2 px-3 text-right w-28 text-white font-black">จำนวนเงิน (บาท)</th>
+                        <th className="py-2 px-2 text-center w-12 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808' }}>ลำดับ</th>
+                        <th className="py-2 px-3 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808' }}>รายการอะไหล่ / ค่าบริการ</th>
+                        <th className="py-2 px-2 text-center w-16 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808' }}>จำนวน</th>
+                        <th className="py-2 px-3 text-right w-24 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808' }}>ราคา/หน่วย</th>
+                        <th className="py-2 px-3 text-right w-28 font-black" style={{ backgroundColor: '#ffffff', color: '#080808' }}>จำนวนเงิน (บาท)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-300 text-black bg-white font-black">
@@ -648,7 +648,7 @@ ${financials.otherFee > 0 ? `ค่าบริการอื่นๆ: ฿${fi
                   <div className="space-y-1.5">
                     
                     {/* พร้อมเพย์ QR Code: การ์ดโทนสีน้ำเงินพร้อมหัวข้อสีกรมท่า */}
-                    <div className="border-2 border-blue-600 rounded-lg p-2 bg-blue-50/40 flex items-center gap-2.5 shadow-xs">
+                    <div className="border-2 border-blue-600 rounded-lg p-2 bg-blue-50/40 flex items-center gap-2.5 shadow-xs" style={{ width: '367.743px', height: '100.0417px' }}>
                       {/* QR Box */}
                       <div className="w-18 h-18 p-1 bg-white border border-blue-300 rounded shrink-0 flex flex-col items-center justify-center">
                         <div className="w-14 h-14 flex items-center justify-center overflow-hidden">
@@ -686,7 +686,7 @@ ${financials.otherFee > 0 ? `ค่าบริการอื่นๆ: ฿${fi
                     </div>
 
                     {/* เงื่อนไขการรับประกัน: ข้อความและเนื้อหาโทนสีชมพู */}
-                    <div className="border-2 border-pink-400 rounded-lg p-1.5 bg-pink-50/80 text-[9.5px] text-black font-bold leading-tight shadow-xs flex items-start gap-1">
+                    <div className="border-2 border-pink-400 rounded-lg p-1.5 bg-white text-[9.5px] text-black font-bold leading-tight shadow-xs flex items-start gap-1" style={{ backgroundColor: '#ffffff' }}>
                       <ShieldCheck className="w-3.5 h-3.5 text-pink-600 shrink-0 mt-0.5" />
                       <span>
                         <strong className="text-pink-900 font-black">เงื่อนไขการรับประกัน:</strong> {garageProfile.warrantyTerms || 'รับประกันงานซ่อม/อะไหล่แท้ 3 เดือน หรือ 10000 กม. (อย่างใดอย่างหนึ่งถึงก่อน) รับประกันตามเงื่อนไขของผู้ผลิต(เท่านั้น)'}
