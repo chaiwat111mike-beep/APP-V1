@@ -229,7 +229,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Right Action Items */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3" style={{ height: '50px', width: '750px' }}>
               
               {/* Quick History Archive Button */}
               {setActiveTab && (

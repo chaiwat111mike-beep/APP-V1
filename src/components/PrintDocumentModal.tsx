@@ -431,19 +431,13 @@ ${financials.otherFee > 0 ? `ค่าบริการอื่นๆ: ฿${fi
                     </div>
                   </div>
 
-                  {/* Right: Document Heading Pill (สีกรมท่า/น้ำเงินเข้มเงาความคมชัด) & ช่องบริการ (แถบสีส้ม) */}
+                  {/* Right: Document Heading Pill & ช่องบริการ */}
                   <div className="text-right shrink-0">
-                    <span className="inline-block bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 text-white font-black text-xs px-4 py-1 rounded-full shadow-xs border-2 border-blue-700 mb-1">
-                      {docHeaders.shortName}
-                    </span>
                     <div className="text-[10.5px] text-black font-bold space-y-0.5">
                       <div>เลขที่เอกสาร: <strong className="font-mono text-black font-black">{job.jobNo}</strong></div>
                       <div>วันที่ออกเอกสาร: <strong className="text-black font-black">{formatThaiDate(job.createdAt)}</strong></div>
                       <div className="flex items-center justify-end gap-1 pt-0.5">
-                        <span>ช่องบริการ:</span>
-                        <span className="bg-orange-500 text-black px-2 py-0.2 rounded font-black text-[10px] border border-orange-600 shadow-xs">
-                          ช่องซ่อม #{job.bayNumber || 1}
-                        </span>
+                        <span>ช่องบริการ: ช่องซ่อม #{job.bayNumber || 1}</span>
                       </div>
                     </div>
                   </div>
@@ -547,10 +541,10 @@ ${financials.otherFee > 0 ? `ค่าบริการอื่นๆ: ฿${fi
                     <thead className="bg-blue-950 text-white font-black border-b-2 border-black">
                       <tr>
                         <th className="py-2 px-2 text-center w-12 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808' }}>ลำดับ</th>
-                        <th className="py-2 px-3 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808' }}>รายการอะไหล่ / ค่าบริการ</th>
-                        <th className="py-2 px-2 text-center w-16 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808' }}>จำนวน</th>
-                        <th className="py-2 px-3 text-right w-24 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808' }}>ราคา/หน่วย</th>
-                        <th className="py-2 px-3 text-right w-28 font-black" style={{ backgroundColor: '#ffffff', color: '#080808' }}>จำนวนเงิน (บาท)</th>
+                        <th className="py-2 px-3 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808', height: '45px', width: '440px' }}>รายการอะไหล่ / ค่าบริการ</th>
+                        <th className="py-2 px-2 text-center w-16 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808', fontSize: '12px', lineHeight: '15px' }}>จำนวน</th>
+                        <th className="py-2 px-3 text-right w-24 font-black border-r border-blue-900" style={{ backgroundColor: '#ffffff', color: '#080808', fontSize: '12px', lineHeight: '15px' }}>ราคา/หน่วย</th>
+                        <th className="py-2 px-3 text-right font-black" style={{ backgroundColor: '#ffffff', color: '#080808', textAlign: 'center', fontSize: '12px', lineHeight: '15px', width: '90px', height: '45px' }}>จำนวนเงิน (บาท)</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-300 text-black bg-white font-black">

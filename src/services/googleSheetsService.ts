@@ -188,6 +188,57 @@ export const copyDataForGoogleSheets = async (headers: string[], rows: (string |
   }
 };
 
+const loadGsiScript = (): Promise<void> => {
+  return new Promise((resolve, reject) => {
+    if (typeof window !== 'undefined' && (window as any).google?.accounts?.oauth2) {
+      resolve();
+      return;
+    }
+    const existingScript = document.getElementById('gsi-client-script');
+    if (existingScript) {
+      const poll = setInterval(() => {
+        if ((window as any).google?.accounts?.oauth2) {
+          clearInterval(poll);
+          resolve();
+        }
+      }, 100);
+      setTimeout(() => {
+        clearInterval(poll);
+        if ((window as any).google?.accounts?.oauth2) {
+          resolve();
+        } else {
+          reject(new Error('Timeout loading GSI script'));
+        }
+      }, 5000);
+      return;
+    }
+    const script = document.createElement('script');
+    script.id = 'gsi-client-script';
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Failed to load Google Identity Services SDK'));
+    document.head.appendChild(script);
+
+    const poll = setInterval(() => {
+      if ((window as any).google?.accounts?.oauth2) {
+        clearInterval(poll);
+        resolve();
+      }
+    }, 100);
+
+    setTimeout(() => {
+      clearInterval(poll);
+      if ((window as any).google?.accounts?.oauth2) {
+        resolve();
+      } else {
+        reject(new Error('Timeout loading GSI script'));
+      }
+    }, 5000);
+  });
+};
+
 /**
  * Initiates Google OAuth client popup using Google Identity Services (GSI)
  */
@@ -200,6 +251,12 @@ export const requestGoogleOAuthToken = async (
   const existingToken = getStoredGoogleToken();
   if (existingToken) {
     return existingToken;
+  }
+
+  try {
+    await loadGsiScript();
+  } catch (err) {
+    throw new Error('Google Identity Services SDK ยังโหลดไม่เสร็จหรือถูกบล็อก กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง');
   }
 
   return new Promise((resolve, reject) => {

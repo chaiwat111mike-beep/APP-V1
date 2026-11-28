@@ -33,7 +33,7 @@ import {
   Eye
 } from 'lucide-react';
 import { useGarage } from '../context/GarageContext';
-import { JobOrder, JobStatus, PaymentMethod, PaymentStatus, SparePart, LaborServiceItem } from '../types';
+import { JobOrder, JobStatus, JobPriority, PaymentMethod, PaymentStatus, SparePart, LaborServiceItem } from '../types';
 import { initialStandardLaborPresets } from '../data/initialData';
 import { LineNotificationModal } from './LineNotificationModal';
 import { PromptPayQRModal } from './PromptPayQRModal';
@@ -132,6 +132,24 @@ export const JobOrderDetailModal: React.FC<JobOrderDetailModalProps> = ({
   const [isPromptPayModalOpen, setIsPromptPayModalOpen] = useState<boolean>(false);
   const [isCloseConfirmOpen, setIsCloseConfirmOpen] = useState<boolean>(false);
   const [closeNotesInput, setCloseNotesInput] = useState<string>('');
+
+  // Edit All Job Details Modal State
+  const [isEditAllModalOpen, setIsEditAllModalOpen] = useState<boolean>(false);
+  const [editJobNo, setEditJobNo] = useState<string>('');
+  const [editCustomerName, setEditCustomerName] = useState<string>('');
+  const [editCustomerPhone, setEditCustomerPhone] = useState<string>('');
+  const [editCustomerAddress, setEditCustomerAddress] = useState<string>('');
+  const [editLicensePlate, setEditLicensePlate] = useState<string>('');
+  const [editCarBrand, setEditCarBrand] = useState<string>('');
+  const [editCarModel, setEditCarModel] = useState<string>('');
+  const [editCarYear, setEditCarYear] = useState<string>('');
+  const [editCarColor, setEditCarColor] = useState<string>('');
+  const [editVinNumber, setEditVinNumber] = useState<string>('');
+  const [editMileage, setEditMileage] = useState<number>(0);
+  const [editIssueDescription, setEditIssueDescription] = useState<string>('');
+  const [editBayNumber, setEditBayNumber] = useState<number>(1);
+  const [editMechanicName, setEditMechanicName] = useState<string>('');
+  const [editPriority, setEditPriority] = useState<JobPriority>('normal');
 
   // Sync state with active job on modal open or job change
   useEffect(() => {
@@ -407,6 +425,34 @@ export const JobOrderDetailModal: React.FC<JobOrderDetailModalProps> = ({
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>ส่ง LINE</span>
+              </button>
+
+              {/* Edit All Details Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setEditJobNo(job.jobNo || '');
+                  setEditCustomerName(job.customerName || '');
+                  setEditCustomerPhone(job.customerPhone || '');
+                  setEditCustomerAddress(job.customerAddress || '');
+                  setEditLicensePlate(job.licensePlate || '');
+                  setEditCarBrand(job.carBrand || '');
+                  setEditCarModel(job.carModel || '');
+                  setEditCarYear(job.carYear || '');
+                  setEditCarColor(job.carColor || '');
+                  setEditVinNumber(job.vinNumber || '');
+                  setEditMileage(job.mileage || 0);
+                  setEditIssueDescription(job.issueDescription || '');
+                  setEditBayNumber(job.bayNumber || 1);
+                  setEditMechanicName(job.mechanicName || '');
+                  setEditPriority(job.priority || 'normal');
+                  setIsEditAllModalOpen(true);
+                }}
+                className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
+                title="แก้ไขข้อมูลทั้งหมดของใบซ่อมนี้"
+              >
+                <Edit3 className="w-3.5 h-3.5" />
+                <span>แก้ไขข้อมูลทั้งหมด</span>
               </button>
 
               {/* 1-Click Print / PDF Export Main Button */}
@@ -1478,6 +1524,210 @@ export const JobOrderDetailModal: React.FC<JobOrderDetailModalProps> = ({
         </div>
       </div>
     )}
+
+      {/* Edit All Job Details Modal */}
+      {isEditAllModalOpen && (
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-3 bg-black/85 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-[#16191D] border border-[#2D3135] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-6 flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between px-6 py-4 bg-[#1C2025] border-b border-[#2D3135] shrink-0">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <Edit3 className="w-4 h-4 text-orange-400" />
+                <span>แก้ไขรายละเอียดใบสั่งซ่อมทั้งหมด ({job.jobNo})</span>
+              </h3>
+              <button
+                onClick={() => setIsEditAllModalOpen(false)}
+                className="p-1.5 rounded-lg bg-[#0F1113] border border-[#2D3135] text-gray-400 hover:text-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4 overflow-y-auto flex-1 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">เลขที่ใบสั่งซ่อม:</label>
+                  <input
+                    type="text"
+                    value={editJobNo}
+                    onChange={(e) => setEditJobNo(e.target.value)}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">ทะเบียนรถ:</label>
+                  <input
+                    type="text"
+                    value={editLicensePlate}
+                    onChange={(e) => setEditLicensePlate(e.target.value)}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">ยี่ห้อรถ:</label>
+                  <input
+                    type="text"
+                    value={editCarBrand}
+                    onChange={(e) => setEditCarBrand(e.target.value)}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">รุ่นรถ:</label>
+                  <input
+                    type="text"
+                    value={editCarModel}
+                    onChange={(e) => setEditCarModel(e.target.value)}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">ปี / สี / เลขไมล์:</label>
+                  <div className="grid grid-cols-3 gap-1">
+                    <input
+                      type="text"
+                      placeholder="ปี"
+                      value={editCarYear}
+                      onChange={(e) => setEditCarYear(e.target.value)}
+                      className="p-2 bg-[#0F1113] border border-[#2D3135] rounded-lg text-white"
+                    />
+                    <input
+                      type="text"
+                      placeholder="สี"
+                      value={editCarColor}
+                      onChange={(e) => setEditCarColor(e.target.value)}
+                      className="p-2 bg-[#0F1113] border border-[#2D3135] rounded-lg text-white"
+                    />
+                    <input
+                      type="number"
+                      placeholder="ไมล์"
+                      value={editMileage}
+                      onChange={(e) => setEditMileage(Number(e.target.value))}
+                      className="p-2 bg-[#0F1113] border border-[#2D3135] rounded-lg text-white font-mono"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">ชื่อลูกค้า:</label>
+                  <input
+                    type="text"
+                    value={editCustomerName}
+                    onChange={(e) => setEditCustomerName(e.target.value)}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">เบอร์โทรศัพท์ลูกค้า:</label>
+                  <input
+                    type="text"
+                    value={editCustomerPhone}
+                    onChange={(e) => setEditCustomerPhone(e.target.value)}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white font-mono"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">ที่อยู่ลูกค้า:</label>
+                <input
+                  type="text"
+                  value={editCustomerAddress}
+                  onChange={(e) => setEditCustomerAddress(e.target.value)}
+                  className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-300 font-bold mb-1">อาการที่แจ้ง / งานซ่อม:</label>
+                <textarea
+                  rows={3}
+                  value={editIssueDescription}
+                  onChange={(e) => setEditIssueDescription(e.target.value)}
+                  className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">ช่องซ่อม:</label>
+                  <select
+                    value={editBayNumber}
+                    onChange={(e) => setEditBayNumber(Number(e.target.value))}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white"
+                  >
+                    {[1, 2, 3, 4, 5, 6, 7, 8].map((b) => (
+                      <option key={b} value={b}>ช่องซ่อม #{b}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">ช่างผู้รับผิดชอบ:</label>
+                  <input
+                    type="text"
+                    value={editMechanicName}
+                    onChange={(e) => setEditMechanicName(e.target.value)}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white"
+                    placeholder="เช่น ช่างไมค์"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-300 font-bold mb-1">ความเร่งด่วน:</label>
+                  <select
+                    value={editPriority}
+                    onChange={(e) => setEditPriority(e.target.value as JobPriority)}
+                    className="w-full p-2.5 bg-[#0F1113] border border-[#2D3135] rounded-xl text-white"
+                  >
+                    <option value="normal">ปกติ (Normal)</option>
+                    <option value="urgent">ด่วน (Urgent)</option>
+                    <option value="vip">VIP</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 px-6 py-4 bg-[#1C2025] border-t border-[#2D3135] shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsEditAllModalOpen(false)}
+                className="px-4 py-2 rounded-xl bg-[#0F1113] text-gray-300 border border-[#2D3135] hover:bg-[#1E232A]"
+              >
+                ยกเลิก
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  updateJobOrder(job.id, {
+                    jobNo: editJobNo.trim() || job.jobNo,
+                    customerName: editCustomerName.trim(),
+                    customerPhone: editCustomerPhone.trim(),
+                    customerAddress: editCustomerAddress.trim(),
+                    licensePlate: editLicensePlate.trim(),
+                    carBrand: editCarBrand.trim(),
+                    carModel: editCarModel.trim(),
+                    carYear: editCarYear.trim(),
+                    carColor: editCarColor.trim(),
+                    vinNumber: editVinNumber.trim(),
+                    mileage: editMileage,
+                    issueDescription: editIssueDescription.trim(),
+                    bayNumber: editBayNumber,
+                    mechanicName: editMechanicName.trim() || undefined,
+                    priority: editPriority,
+                  });
+                  setIsEditAllModalOpen(false);
+                }}
+                className="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-md shadow-orange-500/20"
+              >
+                บันทึกการแก้ไขทั้งหมด
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
   </>
   );
 };
